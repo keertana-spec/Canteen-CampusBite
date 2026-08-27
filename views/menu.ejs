@@ -1,0 +1,148 @@
+<%- include("partials/header") %>
+
+<section class="page-heading">
+
+    <h1>Explore Our Menu 🍽️</h1>
+
+    <p>
+        Fresh, delicious food prepared for students.
+    </p>
+
+</section>
+
+
+<!-- CATEGORY FILTER -->
+
+<div class="category-nav">
+
+    <a
+        href="/menu"
+        class="<%= !category ? 'active' : '' %>"
+    >
+        All
+    </a>
+
+    <a
+        href="/menu?category=Breakfast"
+        class="<%= category === 'Breakfast' ? 'active' : '' %>"
+    >
+        🍳 Breakfast
+    </a>
+
+    <a
+        href="/menu?category=Beverages"
+        class="<%= category === 'Beverages' ? 'active' : '' %>"
+    >
+        ☕ Beverages
+    </a>
+
+    <a
+        href="/menu?category=Snacks"
+        class="<%= category === 'Snacks' ? 'active' : '' %>"
+    >
+        🍟 Snacks
+    </a>
+
+    <a
+        href="/menu?category=Fast Food"
+        class="<%= category === 'Fast Food' ? 'active' : '' %>"
+    >
+        🍕 Fast Food
+    </a>
+
+</div>
+
+
+<!-- FOOD GRID -->
+
+<section class="food-grid">
+
+    <% if (foods.length === 0) { %>
+
+        <div>
+            <h2>No food found</h2>
+            <p>Please try another category.</p>
+        </div>
+
+    <% } %>
+
+
+    <% foods.forEach(food => { %>
+
+        <article class="food-card">
+
+            <a href="/food/<%= food.id %>">
+
+                <div class="food-image-container">
+
+                    <img
+                        class="food-image"
+                        src="<%= food.image %>"
+                        alt="<%= food.name %>"
+                        onerror="this.src='/images/placeholder.jpg'"
+                    >
+
+                </div>
+
+            </a>
+
+
+            <div class="food-content">
+
+                <span class="food-category">
+                    <%= food.category %>
+                </span>
+
+
+                <a href="/food/<%= food.id %>">
+
+                    <h2 class="food-title">
+                        <%= food.name %>
+                    </h2>
+
+                </a>
+
+
+                <p class="food-description">
+                    <%= food.description %>
+                </p>
+
+
+                <div class="food-meta">
+
+                    <span class="rating">
+                        ⭐ <%= food.rating %>
+                    </span>
+
+                    <span class="time">
+                        ⏱ <%= food.time %>
+                    </span>
+
+                </div>
+
+
+                <div class="food-bottom">
+
+                    <span class="food-price">
+                        ₹<%= food.price %>
+                    </span>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="addToCart('<%= food.id %>', this)"
+                    >
+                        + Add
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    <% }) %>
+
+</section>
+
+<%- include("partials/footer") %>

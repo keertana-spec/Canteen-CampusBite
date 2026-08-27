@@ -1,0 +1,53 @@
+<%- include("partials/header") %>
+
+<section class="success">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h1>
+        Order Placed Successfully! 🎉
+    </h1>
+
+    <p>
+        Your meal is being prepared.
+        Hang tight!
+    </p>
+
+    <% if (order) { %>
+
+        <div class="order-box">
+
+            <h2>
+                Order #<%= order.id %>
+            </h2>
+
+            <p>
+                Status:
+                <strong>
+                    <%= order.status %>
+                </strong>
+            </p>
+
+        </div>
+
+        <a
+            href="/track/<%= order.id %>"
+            class="btn"
+        >
+            Track Order
+        </a>
+
+    <% } %>
+
+    <a
+        href="/"
+        class="outline-btn"
+    >
+        Back to Home
+    </a>
+
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,137 @@
+<%- include("partials/header") %>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="badge">
+            🍽️ Smart Campus Dining
+        </p>
+
+        <h1>
+            Hungry?
+            <span>Your next campus bite is waiting.</span>
+        </h1>
+
+        <p>
+            Order your favourite college canteen meals
+            online and skip the queue.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/menu" class="btn">
+                Explore Menu
+            </a>
+
+            <a href="#specials" class="btn secondary">
+                Today's Specials
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-food">
+
+        <div class="food-glow"></div>
+
+        <img
+            src="/images/dosa.jpg"
+            alt="Fresh South Indian Masala Dosa"
+        >
+
+    </div>
+
+</section>
+
+<section id="specials">
+
+    <h2>Today's Specials ✨</h2>
+
+    <p class="section-text">
+        Freshly prepared favourites made for campus life.
+    </p>
+
+    <div class="food-grid">
+
+        <% foods.forEach(food => { %>
+
+            <article class="food-card">
+
+                <img
+                    src="<%= food.image %>"
+                    alt="<%= food.name %> - CampusBite"
+                    loading="lazy"
+                >
+
+                <div class="food-info">
+
+                    <span class="category">
+                        <%= food.category %>
+                    </span>
+
+                    <h3>
+                        <%= food.name %>
+                    </h3>
+
+                    <p>
+                        <%= food.description %>
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <strong>
+                            ₹<%= food.price %>
+                        </strong>
+
+                        <button
+                            class="btn"
+                            onclick="addToCart('<%= food.id %>', this)"
+                        >
+                            + Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        <% }) %>
+
+    </div>
+
+</section>
+
+<section class="fantasy-section">
+
+    <div>
+
+        <span>✨ CAMPUS MAGIC</span>
+
+        <h2>
+            Your cravings,
+            <br>
+            delivered at campus speed.
+        </h2>
+
+        <p>
+            From crispy dosas to frothy filter coffee,
+            discover delicious food without waiting in
+            long canteen queues.
+        </p>
+
+    </div>
+
+    <div class="floating-food">
+
+        🍛
+
+        <span>Fresh</span>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

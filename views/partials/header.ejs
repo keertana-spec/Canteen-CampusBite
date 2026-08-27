@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        <%= typeof title !== "undefined"
+            ? title
+            : "CampusBite" %>
+    </title>
+
+    <meta
+        name="description"
+        content="<%= typeof description !== 'undefined'
+            ? description
+            : 'CampusBite college canteen food ordering' %>"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="/" class="logo">
+            🍔 Campus<span>Bite</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/menu">
+                Menu
+            </a>
+
+            <a href="/orders">
+                My Orders
+            </a>
+
+            <a href="/cart" class="cart-link">
+                🛒 Cart
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<main class="main-content">

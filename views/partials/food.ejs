@@ -1,0 +1,97 @@
+<%- include("partials/header") %>
+
+<section class="food-detail">
+
+    <div>
+
+        <img
+            class="large-food-image"
+            src="<%= food.image %>"
+            alt="<%= food.name %> - CampusBite"
+        >
+
+    </div>
+
+    <div class="food-detail-info">
+
+        <span class="badge">
+            ⭐ <%= food.rating %> Rated
+        </span>
+
+        <h1>
+            <%= food.name %>
+        </h1>
+
+        <p>
+            <%= food.description %>
+        </p>
+
+        <div class="details">
+
+            <span>
+                ⭐ <%= food.rating %>
+            </span>
+
+            <span>
+                ⏱ <%= food.time %>
+            </span>
+
+            <span>
+                🌿 Fresh
+            </span>
+
+        </div>
+
+        <h2 class="price">
+            ₹<%= food.price %>
+        </h2>
+
+        <div class="custom-box">
+
+            <h3>
+                Customize Your Order
+            </h3>
+
+            <label>
+                <input type="radio" name="spice" checked>
+                Mild
+            </label>
+
+            <label>
+                <input type="radio" name="spice">
+                Medium
+            </label>
+
+            <label>
+                <input type="radio" name="spice">
+                Spicy 🔥
+            </label>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn"
+            id="addToCartButton"
+            onclick="addToCart('<%= food.id %>', this)"
+        >
+            🛒 Add to Cart
+        </button>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>
+        Complete Your Meal ✨
+    </h2>
+
+    <p>
+        Add a refreshing drink or delicious side.
+    </p>
+
+</section>
+
+<%- include("partials/footer") %>

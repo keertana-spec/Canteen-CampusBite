@@ -1,0 +1,164 @@
+<%- include("partials/header") %>
+
+<section class="page-heading">
+
+    <h1>🛒 Your Cart</h1>
+
+    <p>
+        Review and customize your items before checkout.
+    </p>
+
+</section>
+
+<% if (!items || items.length === 0) { %>
+
+    <section class="empty-cart">
+
+        <div class="empty-icon">
+            🛒
+        </div>
+
+        <h2>Your cart is empty</h2>
+
+        <p>
+            Looks like you haven't added anything yet.
+        </p>
+
+        <a href="/menu" class="btn">
+            🍴 Browse Menu
+        </a>
+
+    </section>
+
+<% } else { %>
+
+    <section class="cart-layout">
+
+        <div class="cart-items">
+
+            <% items.forEach(item => { %>
+
+                <article class="cart-item" id="cart-item-<%= item.id %>">
+
+                    <img
+                        src="<%= item.image %>"
+                        alt="<%= item.name %>"
+                        class="cart-image"
+                        onerror="this.src='/images/placeholder.jpg'"
+                    >
+
+                    <div class="cart-info">
+
+                        <h3>
+                            <%= item.name %>
+                        </h3>
+
+                        <p>
+                            ₹<%= item.price %> each
+                        </p>
+
+                        <div class="quantity-controls">
+
+                            <button
+                                type="button"
+                                class="qty-btn"
+                                onclick="reduceFromCart('<%= item.id %>', this)"
+                                title="Reduce quantity"
+                            >−</button>
+
+                            <span class="qty-count"><%= item.quantity %></span>
+
+                            <button
+                                type="button"
+                                class="qty-btn"
+                                onclick="addToCart('<%= item.id %>', this, true)"
+                                title="Increase quantity"
+                            >+</button>
+
+                            <button
+                                type="button"
+                                class="remove-btn"
+                                onclick="removeFromCart('<%= item.id %>', this)"
+                                title="Remove item"
+                            >
+                                🗑️ Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <strong class="cart-price">
+                        ₹<%= (item.price * item.quantity).toFixed(2) %>
+                    </strong>
+
+                </article>
+
+            <% }) %>
+
+        </div>
+
+        <aside class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>
+                    ₹<%= total.toFixed(2) %>
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>GST (5%)</span>
+                <strong>
+                    ₹<%= (total * 0.05).toFixed(2) %>
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Platform Fee</span>
+                <strong>₹5.00</strong>
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <strong>
+                    ₹<%= (total * 1.05 + 5).toFixed(2) %>
+                </strong>
+
+            </div>
+
+            <a
+                href="/checkout"
+                class="btn checkout-btn"
+            >
+                🔐 Proceed to Checkout
+            </a>
+
+            <button
+                type="button"
+                class="clear-cart-btn"
+                onclick="clearCart(this)"
+            >
+                🗑️ Clear Cart
+            </button>
+
+            <a
+                href="/menu"
+                class="continue-shopping"
+            >
+                ← Continue Shopping
+            </a>
+
+        </aside>
+
+    </section>
+
+<% } %>
+
+<%- include("partials/footer") %>

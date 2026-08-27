@@ -1,0 +1,115 @@
+<%- include("partials/header") %>
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">
+            🎓
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p class="muted">
+            Join CampusBite and skip the canteen queue.
+        </p>
+
+        <% if (error) { %>
+
+            <div class="alert error">
+                <%= error %>
+            </div>
+
+        <% } %>
+
+        <form
+            action="/register"
+            method="POST"
+            class="auth-form"
+        >
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your full name"
+                required
+            >
+
+            <label>Student ID</label>
+
+            <input
+                type="text"
+                name="studentId"
+                placeholder="ST001"
+                required
+            >
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                id="registerPhone"
+                placeholder="10-digit phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                minlength="10"
+                inputmode="numeric"
+                title="Please enter a valid 10-digit phone number"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Minimum 6 characters"
+                minlength="6"
+                required
+            >
+
+            <button
+                type="submit"
+                class="btn full"
+            >
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+
+            Already have an account?
+
+            <a href="/login">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+const regPhone = document.getElementById("registerPhone");
+if (regPhone) {
+    regPhone.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    });
+}
+</script>
+
+<%- include("partials/footer") %>

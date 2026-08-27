@@ -1,0 +1,321 @@
+<%- include("partials/header") %>
+
+<section class="page-heading">
+    <h1>Secure Checkout 🔐</h1>
+    <p>Complete your order and enjoy your meal.</p>
+</section>
+
+<div class="checkout-layout">
+
+    <form class="checkout-form" id="checkoutForm">
+
+        <h2>1. Student Details</h2>
+
+        <input
+            id="name"
+            type="text"
+            placeholder="Full Name"
+            required
+        >
+
+        <input
+            id="studentId"
+            type="text"
+            placeholder="Student ID (e.g. ST001)"
+            required
+        >
+
+        <input
+            id="phone"
+            type="tel"
+            placeholder="10-digit Phone Number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            minlength="10"
+            inputmode="numeric"
+            title="Please enter a valid 10-digit phone number"
+            required
+        >
+
+        <h2>2. Pickup Details</h2>
+
+        <div class="pickup-grid">
+
+            <button type="button" class="pickup-btn selected" data-counter="Counter A">
+                🏫
+                <br>
+                Counter A
+            </button>
+
+            <button type="button" class="pickup-btn" data-counter="Counter B">
+                ☕
+                <br>
+                Counter B
+            </button>
+
+            <button type="button" class="pickup-btn" data-counter="Counter C">
+                🥡
+                <br>
+                Counter C
+            </button>
+
+        </div>
+
+        <input type="hidden" id="pickupCounter" value="Counter A">
+
+        <h2>3. Payment Method</h2>
+
+        <div class="payment-options">
+            <div class="payment-option selected" style="border: 2px solid #f59e0b; padding: 14px; border-radius: 12px; background: #191a21;">
+                💳
+                <strong>Razorpay / UPI / Cards</strong>
+                <p style="color: #aaa; font-size: 13px; margin-top: 4px;">Fast & Secure Campus Checkout</p>
+            </div>
+        </div>
+
+    </form>
+
+    <aside class="summary">
+
+        <h2>Order Summary</h2>
+
+        <% if (items && items.length > 0) { %>
+
+            <% items.forEach(item => { %>
+
+                <div class="checkout-item">
+
+                    <span>
+                        <%= item.name %>
+                        × <%= item.quantity %>
+                    </span>
+
+                    <strong>
+                        ₹<%= (item.price * item.quantity).toFixed(2) %>
+                    </strong>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <p>Your cart is empty.</p>
+
+        <% } %>
+
+        <hr>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>₹<%= subtotal.toFixed(2) %></strong>
+        </div>
+
+        <div class="summary-row">
+            <span>GST (5%)</span>
+            <strong>₹<%= gst.toFixed(2) %></strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Platform Fee</span>
+            <strong>₹<%= platformFee.toFixed(2) %></strong>
+        </div>
+
+        <hr>
+
+        <div class="total-row">
+            <h2>Total</h2>
+            <h2>₹<%= total.toFixed(2) %></h2>
+        </div>
+
+        <button
+            id="payButton"
+            class="btn full"
+            type="button"
+            data-total="<%= total.toFixed(2) %>"
+            <%= (!items || items.length === 0) ? 'disabled' : '' %>
+        >
+            🔒 Pay ₹<%= total.toFixed(2) %>
+        </button>
+
+    </aside>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+const payButton = document.getElementById("payButton");
+const checkoutForm = document.getElementById("checkoutForm");
+const pickupButtons = document.querySelectorAll(".pickup-btn");
+const pickupCounter = document.getElementById("pickupCounter");
+const phoneInput = document.getElementById("phone");
+
+/* Auto format phone number to 10 digits only */
+if (phoneInput) {
+    phoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    });
+}
+
+/* Pickup counter selection */
+pickupButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        pickupButtons.forEach(btn => {
+            btn.classList.remove("selected");
+        });
+        button.classList.add("selected");
+        pickupCounter.value = button.dataset.counter;
+    });
+});
+
+/* Payment */
+payButton.addEventListener("click", async () => {
+    if (!checkoutForm.checkValidity()) {
+        checkoutForm.reportValidity();
+        return;
+    }
+
+    const phone = phoneInput ? phoneInput.value.trim() : "";
+    if (!/^\d{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        phoneInput.focus();
+        return;
+    }
+
+    const totalAmount = Number(payButton.dataset.total);
+    if (totalAmount <= 0) {
+        alert("Your cart is empty. Please add items from the menu.");
+        return;
+    }
+
+    payButton.disabled = true;
+    payButton.textContent = "Processing Payment...";
+
+    try {
+        const customerName = document.getElementById("name").value.trim();
+        const studentId = document.getElementById("studentId").value.trim();
+        const counter = pickupCounter.value;
+
+        /* Create payment order on server */
+        const response = await fetch("/payment/create-order", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                amount: totalAmount,
+                name: customerName,
+                studentId: studentId,
+                phone: phone,
+                pickupCounter: counter
+            })
+        });
+
+        if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(errData.error || "Could not create payment order");
+        }
+
+        const order = await response.json();
+        const razorpayKey = "<%= razorpayKeyId %>";
+
+        /* If in demo mode or Razorpay credentials not configured, complete demo payment */
+        if (order.isDemo || !razorpayKey || razorpayKey.includes("YOUR_RAZORPAY_KEY") || typeof Razorpay === "undefined") {
+            const mockPaymentId = "pay_demo_" + Math.floor(100000 + Math.random() * 900000);
+            const verifyResponse = await fetch("/payment/verify", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    razorpay_order_id: order.id,
+                    razorpay_payment_id: mockPaymentId,
+                    razorpay_signature: "demo_signature",
+                    name: customerName,
+                    studentId: studentId,
+                    phone: phone,
+                    pickupCounter: counter
+                })
+            });
+
+            const result = await verifyResponse.json();
+
+            if (result.success) {
+                window.location.href = "/order-success/" + result.orderId;
+                return;
+            } else {
+                throw new Error(result.message || "Payment verification failed");
+            }
+        }
+
+        /* Real Razorpay Checkout flow */
+        const options = {
+            key: razorpayKey,
+            amount: order.amount,
+            currency: "INR",
+            name: "CampusBite",
+            description: "College Canteen Food Order",
+            order_id: order.id,
+            prefill: {
+                name: customerName,
+                contact: phone
+            },
+            theme: {
+                color: "#f59e0b"
+            },
+            handler: async function (paymentResponse) {
+                try {
+                    const verifyResponse = await fetch("/payment/verify", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            ...paymentResponse,
+                            name: customerName,
+                            studentId: studentId,
+                            phone: phone,
+                            pickupCounter: counter
+                        })
+                    });
+
+                    const result = await verifyResponse.json();
+
+                    if (result.success) {
+                        window.location.href = "/order-success/" + result.orderId;
+                    } else {
+                        alert("Payment verification failed.");
+                        payButton.disabled = false;
+                        payButton.textContent = "🔒 Pay ₹" + totalAmount.toFixed(2);
+                    }
+                } catch (error) {
+                    console.error(error);
+                    alert("Something went wrong while verifying payment.");
+                    payButton.disabled = false;
+                    payButton.textContent = "🔒 Pay ₹" + totalAmount.toFixed(2);
+                }
+            }
+        };
+
+        const razorpay = new Razorpay(options);
+
+        razorpay.on("payment.failed", function (resp) {
+            alert("Payment failed: " + (resp.error ? resp.error.description : "Please try again."));
+            payButton.disabled = false;
+            payButton.textContent = "🔒 Pay ₹" + totalAmount.toFixed(2);
+        });
+
+        razorpay.open();
+    } catch (error) {
+        console.error("Payment error:", error);
+        alert(error.message || "Unable to start payment. Please try again.");
+        payButton.disabled = false;
+        payButton.textContent = "🔒 Pay ₹" + Number(payButton.dataset.total).toFixed(2);
+    }
+});
+
+</script>
+
+<%- include("partials/footer") %>

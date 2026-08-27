@@ -1,0 +1,73 @@
+<%- include("partials/header") %>
+
+<section class="page-heading">
+
+    <h1>📦 Track Order</h1>
+
+    <p>
+        Follow your CampusBite order status.
+    </p>
+
+</section>
+
+<% if (!order) { %>
+
+    <div class="cart-summary" style="text-align:center">
+
+        <h2>Order not found</h2>
+
+        <p style="color:#aaa; margin:15px 0;">
+            Please check your order ID.
+        </p>
+
+        <a href="/orders" class="btn">
+            My Orders
+        </a>
+
+    </div>
+
+<% } else { %>
+
+    <div class="order-card" style="max-width:600px;margin:auto;text-align:center">
+
+        <div class="order-id">
+            <%= order.id %>
+        </div>
+
+        <h2 style="margin:20px 0;">
+            Your Order
+        </h2>
+
+        <div class="status">
+            <%= order.status %>
+        </div>
+
+        <div style="margin-top:30px;text-align:left">
+
+            <p style="padding:12px 0;">
+                💳 Payment completed
+            </p>
+
+            <p style="padding:12px 0;">
+                👨‍🍳 Order is being prepared
+            </p>
+
+            <p style="padding:12px 0;">
+                🥡 Pickup will be available soon
+            </p>
+
+        </div>
+
+        <a
+            href="/orders"
+            class="btn"
+            style="display:inline-block;margin-top:20px;"
+        >
+            ← Back to Orders
+        </a>
+
+    </div>
+
+<% } %>
+
+<%- include("partials/footer") %>

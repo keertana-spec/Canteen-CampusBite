@@ -1,0 +1,151 @@
+<%- include("partials/header") %>
+
+<section class="page-heading">
+
+    <h1>
+        📦 Track Your Order
+    </h1>
+
+    <p>
+        Enter your order ID to see the latest status.
+    </p>
+
+</section>
+
+
+<section class="track-page">
+
+    <div class="track-card">
+
+        <form
+            action="/order-status"
+            method="GET"
+            class="track-form"
+        >
+
+            <label>
+                Order ID
+            </label>
+
+            <div class="track-input-row">
+
+                <input
+                    type="text"
+                    name="orderId"
+                    placeholder="Example: CB1234"
+                    value="<%= orderId %>"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Track
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <% if (searched && order) { %>
+
+            <div class="order-result">
+
+                <div class="order-result-top">
+
+                    <div>
+
+                        <small>
+                            ORDER
+                        </small>
+
+                        <h2>
+                            #<%= order.id %>
+                        </h2>
+
+                    </div>
+
+                    <span class="status-pill">
+                        <%= order.status %>
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-step active">
+                        <span>✓</span>
+                        <b>Placed</b>
+                    </div>
+
+                    <div class="progress-line active"></div>
+
+                    <div class="progress-step active">
+                        <span>🍳</span>
+                        <b>Preparing</b>
+                    </div>
+
+                    <div class="progress-line"></div>
+
+                    <div class="progress-step">
+                        <span>🥡</span>
+                        <b>Ready</b>
+                    </div>
+
+                    <div class="progress-line"></div>
+
+                    <div class="progress-step">
+                        <span>🎉</span>
+                        <b>Picked Up</b>
+                    </div>
+
+                </div>
+
+
+                <div class="order-info-grid">
+
+                    <div>
+                        <small>Status</small>
+                        <strong>
+                            <%= order.status %>
+                        </strong>
+                    </div>
+
+                    <div>
+                        <small>Order ID</small>
+                        <strong>
+                            <%= order.id %>
+                        </strong>
+                    </div>
+
+                    <div>
+                        <small>Ordered</small>
+                        <strong>
+                            <%= formatDate(order.createdAt) %>
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% } else if (searched) { %>
+
+            <div class="alert error">
+
+                ❌ Order not found.
+
+                Please check your Order ID.
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,80 @@
+<%- include("partials/header") %>
+
+<section class="page-heading">
+
+    <h1>📦 My Orders</h1>
+
+    <p>
+        View your CampusBite orders.
+    </p>
+
+</section>
+
+<% if (!orders || orders.length === 0) { %>
+
+    <div class="empty-cart">
+
+        <div class="empty-icon">
+            📦
+        </div>
+
+        <h2>No orders yet</h2>
+
+        <p>
+            Your completed orders will appear here.
+        </p>
+
+        <a href="/menu" class="btn">
+            🍴 Browse Menu
+        </a>
+
+    </div>
+
+<% } else { %>
+
+    <div class="cart-items">
+
+        <% orders.forEach(order => { %>
+
+            <article class="cart-item">
+
+                <div class="cart-info">
+
+                    <h3>
+                        Order <%= order.id %>
+                    </h3>
+
+                    <p>
+                        Status:
+                        <strong>
+                            <%= order.status %>
+                        </strong>
+                    </p>
+
+                    <p>
+                        Payment ID:
+                        <%= order.paymentId %>
+                    </p>
+
+                    <p>
+                        🕒 <%= formatDate(order.createdAt) %>
+                    </p>
+
+                </div>
+
+                <a
+                    href="/track/<%= order.id %>"
+                    class="btn"
+                >
+                    📦 Track Order
+                </a>
+
+            </article>
+
+        <% }) %>
+
+    </div>
+
+<% } %>
+
+<%- include("partials/footer") %>
